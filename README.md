@@ -1,6 +1,6 @@
 # Pet Breed Classifier with Grad-CAM
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abdelatifel/pet-breed-classifier/blob/main/notebooks/colab_run.ipynb)
+[![tests](https://github.com/abdelatifel/pet-breed-classifier/actions/workflows/tests.yml/badge.svg)](https://github.com/abdelatifel/pet-breed-classifier/actions/workflows/tests.yml) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abdelatifel/pet-breed-classifier/blob/main/notebooks/colab_run.ipynb)
 
 A model that looks at a photo of a cat or dog and tells you which of 37 breeds it is. It also shows *where* in the photo it was looking when it decided.
 
