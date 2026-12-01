@@ -1,0 +1,79 @@
+{
+  "test_images": 3669,
+  "top1_accuracy": 0.9302,
+  "top5_accuracy": 0.9945,
+  "worst_breeds": [
+    {
+      "breed": "American Pit Bull Terrier",
+      "accuracy": 0.58
+    },
+    {
+      "breed": "Ragdoll",
+      "accuracy": 0.77
+    },
+    {
+      "breed": "Staffordshire Bull Terrier",
+      "accuracy": 0.775
+    },
+    {
+      "breed": "British Shorthair",
+      "accuracy": 0.81
+    },
+    {
+      "breed": "Birman",
+      "accuracy": 0.82
+    }
+  ],
+  "most_confused_pairs": [
+    {
+      "true": "American Pit Bull Terrier",
+      "predicted": "Staffordshire Bull Terrier",
+      "count": 28
+    },
+    {
+      "true": "Ragdoll",
+      "predicted": "Birman",
+      "count": 12
+    },
+    {
+      "true": "Maine Coon",
+      "predicted": "Ragdoll",
+      "count": 12
+    },
+    {
+      "true": "Staffordshire Bull Terrier",
+      "predicted": "American Pit Bull Terrier",
+      "count": 11
+    },
+    {
+      "true": "Birman",
+      "predicted": "Ragdoll",
+      "count": 11
+    },
+    {
+      "true": "American Pit Bull Terrier",
+      "predicted": "American Bulldog",
+      "count": 9
+    },
+    {
+      "true": "Bengal",
+      "predicted": "Egyptian Mau",
+      "count": 8
+    },
+    {
+      "true": "Egyptian Mau",
+      "predicted": "Bengal",
+      "count": 8
+    },
+    {
+      "true": "Staffordshire Bull Terrier",
+      "predicted": "American Bulldog",
+      "count": 8
+    },
+    {
+      "true": "Boxer",
+      "predicted": "American Bulldog",
+      "count": 6
+    }
+  ]
+}

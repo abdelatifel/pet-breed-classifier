@@ -23,14 +23,43 @@ If the heatmap sits on the animal's face and ears, good. If it sits on the sofa 
 
 ## Results
 
-> Not run yet. Training needs a GPU, and the Colab notebook does the whole thing in about 30 minutes on a free T4. I'll fill in this section with the real numbers once it's done.
+Official test split, 3,669 images, one run on a Kaggle T4 GPU. The 11 epochs of training took about 3 minutes.
 
-The evaluation script produces:
-- top-1 and top-5 accuracy on the 3,669 test images
-- the 5 breeds the model gets wrong most often
-- the breed pairs it mixes up most (`reports/metrics.json`)
-- a confusion matrix (`reports/confusion_matrix.png`)
-- Grad-CAM heatmaps for 4 correct and 4 wrong predictions (`reports/gradcam_examples.png`)
+| Metric | Score |
+|---|---|
+| Top-1 accuracy | **93.0%** |
+| Top-5 accuracy | **99.5%** |
+
+For comparison, guessing at random would get 2.7% (1 in 37).
+
+### Where it goes wrong
+
+The mistakes are mostly between breeds that people also confuse:
+
+| True breed | Predicted as | Times |
+|---|---|---|
+| American Pit Bull Terrier | Staffordshire Bull Terrier | 28 |
+| Ragdoll | Birman | 12 |
+| Maine Coon | Ragdoll | 12 |
+| Staffordshire Bull Terrier | American Pit Bull Terrier | 11 |
+| Birman | Ragdoll | 11 |
+
+The American Pit Bull Terrier is the hardest breed by far, with only 58% correct. Most of its errors go to the Staffordshire Bull Terrier, which looks almost the same. The fluffy long-haired cats (Ragdoll, Birman, Maine Coon) are the second problem group.
+
+![Confusion matrix](reports/confusion_matrix.png)
+
+### What the model looks at
+
+Top row: test photos. Bottom row: Grad-CAM heatmap and the prediction (green = right, red = wrong).
+
+![Grad-CAM examples](reports/gradcam_examples.png)
+
+Two things stood out to me:
+
+- **Right answer, wrong reason.** In the 4th example the model correctly says Abyssinian, but the heatmap sits on the flowers, not the cat. Accuracy alone would never show this, and it's the main reason I wanted Grad-CAM in the project.
+- **Some "mistakes" may be label noise.** A few of the photos labeled Abyssinian in the wrong-prediction half don't look much like Abyssinians to me. I haven't checked this properly, but it suggests part of the remaining 7% error is in the data, not the model.
+
+Training log and all numbers: [`reports/metrics.json`](reports/metrics.json), [`reports/train_log.json`](reports/train_log.json).
 
 ## Run it
 
